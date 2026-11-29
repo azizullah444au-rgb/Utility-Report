@@ -122,10 +122,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 </section>
 
 <section id="reports" class="tab">
-<div class="panel"><div class="reporthead"><div class="field"><label>Report month</label><input type="month" id="reportMonth"></div><button onclick="renderReports()">Generate Monthly Report</button><button class="secondary" onclick="exportCSV()">Export All Data (CSV)</button></div>
+<div class="panel"><div class="reporthead"><div class="field"><label>Report month</label><input type="month" id="reportMonth"></div><button onclick="renderReports()">Generate Monthly Report</button><button class="secondary" onclick="exportCSV()">Export All Data (CSV)</button><button class="secondary" onclick="window.print()">Print / PDF</button></div>
 <h2>Monthly Genset Report</h2><div class="tablewrap"><table id="monthlyGens"></table></div>
 <h2>Monthly WAPDA Report</h2><div class="tablewrap"><table id="monthlyWapda"></table></div>
 <h2>Monthly LPG Report</h2><div class="tablewrap"><table id="monthlyLpg"></table></div></div>
+
+<div class="panel"><h2>Weekly Report - 7 Days Total</h2>
+<div class="reporthead"><div class="field"><label>Week Start Date (Monday)</label><input type="date" id="weekStart"></div><button onclick="renderWeekly()">Generate Weekly Report</button></div>
+<div class="notice" id="weekLabel">Week ki shuruaat wali date select karo, 7 din ka total khud ban jayega.</div>
+<div class="tablewrap"><table id="weeklyTable"></table></div>
+</div>
+
 <div class="panel"><h2>Yesterday vs Today</h2><div class="tablewrap"><table id="compareTable"></table></div></div>
 <div class="panel"><h2>Daily Records</h2><div class="tablewrap"><table id="dailyRecords"></table></div></div>
 </section>
@@ -184,7 +191,7 @@ function saveGenset(u){
   if(hpr<hp){alert('Present hour cannot be less than previous.');return}
   if(!db.gens[key('gens')]) db.gens[key('gens')]={};
   db.gens[key('gens')][u]={date:today(),unit:u,prev:prev,pres:pres,factor:factor,consumption:(pres-prev)*factor,hoursPrev:hp,hoursPresent:hpr,hours:hours};
-  db.gensets[u].factor=factor; persist(); refresh(); alert('Genset '+u+' Saved! Ab Dashboard me nazar aayega.');
+  db.gensets[u].factor=factor; persist(); refresh(); alert('Genset '+u+' Saved!');
 }
 function saveDiesel(){db.diesel[key('diesel')]={date:today(),purchased:num($('dieselPurchase').value),note:$('dieselNote').value};persist();refresh();alert('Diesel Saved!')}
 function saveWapda(){
@@ -204,7 +211,7 @@ function refresh(){
   $('dashGens').innerHTML=html;
   $('dashWapda').innerHTML=w?('T1: '+fmt(w.t1units)+' kWh<br>T2: '+fmt(w.t2units)+' kWh<br><strong>Total: '+fmt(w.total)+' kWh</strong>'):'No reading entered for this date.';
   $('dashLpg').innerHTML=l?('Purchased: '+fmt(l.purchased)+'<br>Connected: '+fmt(l.connected)+'<br>Backup: '+fmt(l.backup)+'<br><strong>Total: '+fmt(l.total)+'</strong>'):'No stock entry entered for this date.';
-  renderReports();
+  renderReports(); renderWeekly();
 }
 function completeMaintenance(){var u=$('maintUnit').value,reading=num($('maintReading').value),dt=$('maintDate').value||today(); if(!reading){alert('Enter hour-meter reading.');return} db.gensets[u].maintAt=reading; db.gensets[u].maintDate=dt; db.gensets[u].maintNote=$('maintNote').value; persist(); refresh(); alert('Maintenance Saved!')}
 function renderReports(){
@@ -229,6 +236,20 @@ function renderReports(){
   for(var u=1;u<=3;u++){var used=maintUsed(u),s=statusOf(used); mr+='<tr><td>Genset '+u+'</td><td>'+fmt(currentHours(u))+'</td><td>'+fmt(db.gensets[u].maintAt)+'</td><td>'+fmt(used)+'</td><td>'+fmt(Math.max(0,200-used))+'</td><td><span class="status '+s[0]+'">'+s[1]+'</span></td><td>'+(db.gensets[u].maintDate||'—')+'</td></tr>'}
   $('maintenanceTable').innerHTML=mr+'</table>';
 }
+function renderWeekly(){
+  if(!$('weekStart')) return;
+  var start=$('weekStart').value||today();
+  var end=dateShift(start,6);
+  $('weekLabel').textContent='Week: '+start+' se '+end+' tak (7 din)';
+  var totDiesel=0,totHours=0,totWapda=0,totLpg=0,days=0;
+  for(var i=0;i<7;i++){var d=dateShift(start,i); var has=false;
+    if(db.gens['gens_'+d]){totDiesel+=totalDiesel(d); totHours+=totalHours(d); has=true;}
+    if(db.wapda['wapda_'+d]){totWapda+=num(db.wapda['wapda_'+d].total); has=true;}
+    if(db.lpg['lpg_'+d]){totLpg+=num(db.lpg['lpg_'+d].purchased); has=true;}
+    if(has) days++;
+  }
+  $('weeklyTable').innerHTML='<tr><th>Week</th><th>Total Diesel (L)</th><th>Total Hours</th><th>Total WAPDA (kWh)</th><th>Total LPG Purchased</th><th>Days With Data</th></tr><tr><td>'+start+' to '+end+'</td><td class="num">'+fmt(totDiesel)+'</td><td class="num">'+fmt(totHours)+'</td><td class="num">'+fmt(totWapda)+'</td><td class="num">'+fmt(totLpg)+'</td><td class="num">'+days+' / 7</td></tr>';
+}
 function exportCSV(){
   var rows=[['Date','Genset','Fuel Prev','Fuel Pres','Factor','Diesel L','Hour Prev','Hour Pres','Hours','Diesel Purchased','WAPDA T1','WAPDA T2','WAPDA Total','LPG Purchased','LPG Connected','LPG Backup']];
   var all={}; for(var k in db.gens) all[k.slice(5)]=1; for(var k in db.wapda) all[k.slice(6)]=1; for(var k in db.lpg) all[k.slice(4)]=1; for(var k in db.diesel) all[k.slice(7)]=1;
@@ -241,6 +262,7 @@ var _d=new Date(); var _iso=_d.getFullYear()+'-'+('0'+(_d.getMonth()+1)).slice(-
 if(!$('entryDate').value) $('entryDate').value=_iso;
 if(!$('reportMonth').value) $('reportMonth').value=_iso.slice(0,7);
 if(!$('maintDate').value) $('maintDate').value=_iso;
+if(!$('weekStart').value) $('weekStart').value=dateShift(_iso,-6);
 $('entryDate').addEventListener('change',function(){fillForms(); refresh();});
 fillForms(); refresh();
 </script>
