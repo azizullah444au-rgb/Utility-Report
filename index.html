@@ -5,223 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best Western Premier Kalam | Utility Log</title>
 <style>
-:root{--navy:#12233f;--blue:#2457a6;--bg:#f3f6fb;--card:#fff;--text:#17243a;--muted:#68758b;--line:#e2e8f0;--green:#169b62;--yellow:#e6a700;--red:#d83b43}
+:root{--navy:#12233f;--blue:#2457a6;--bg:#f3f6fb;--card:#fff;--text:#17243a;--muted:#68758b;--line:#e2e8f0}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(120deg,#10213d,#244f91);color:#fff;padding:24px clamp(16px,4vw,42px)}
-header .eyebrow{opacity:.75;font-size:11px;letter-spacing:1.6px;font-weight:bold}h1{font-size:clamp(20px,3vw,30px);margin:7px 0 4px}header p{margin:0;color:#dbe7fb}
-.wrap{max-width:1400px;margin:auto;padding:20px clamp(12px,3vw,30px) 45px}
+header{background:linear-gradient(120deg,#10213d,#244f91);color:#fff;padding:24px}
+header .eyebrow{opacity:.75;font-size:11px;letter-spacing:1.6px;font-weight:bold}h1{font-size:26px;margin:7px 0 4px}header p{margin:0;color:#dbe7fb}
+.wrap{max-width:1400px;margin:auto;padding:20px 20px 45px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .datebox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:9px;align-items:center}
-input,select,textarea,button{font:inherit}input,select{border:1px solid #cbd5e1;border-radius:7px;padding:9px 10px;background:#fff;color:var(--text);min-width:0;width:100%}
+input,select,button{font:inherit}input,select{border:1px solid #cbd5e1;border-radius:7px;padding:9px 10px;background:#fff;color:var(--text);width:100%;min-width:0}
 button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700;background:var(--blue);color:white}
-button.secondary{background:#e8eef8;color:#214477}button.danger{background:#fff0f0;color:#b3262e;border:1px solid #ffd5d5}
+button.secondary{background:#e8eef8;color:#214477}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-nav button{background:#e5ebf5;color:#33445e}nav button.active{background:var(--navy);color:white}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.kpi,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #10213d08}
-.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:24px;font-weight:800;margin-top:5px}.kpi .sub{font-size:11px;color:var(--muted);margin-top:3px}
-.panel{margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.panel h3{font-size:14px;margin:16px 0 10px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+nav a{background:#e5ebf5;color:#33445e;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:700;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:24px;font-weight:800;margin-top:5px}.kpi .sub{font-size:11px;color:var(--muted)}
+.panel{margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.panel h3{font-size:14px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .field label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f9fc;color:#52627a;font-weight:700}td.num{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{background:#f7f9fc}td.num{text-align:right}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
-.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
-.status.green{background:#e2f6ec;color:#087c49}.status.yellow{background:#fff4ce;color:#946900}.status.red{background:#ffe4e5;color:#b3262e}
-.progress{height:10px;background:#edf1f6;border-radius:20px;overflow:hidden;min-width:90px}.progress span{height:100%;display:block;border-radius:20px}
-.muted{color:var(--muted)}.small{font-size:11px}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hidden{display:none!important}.notice{padding:11px 13px;background:#eef5ff;border:1px solid #d5e5ff;border-radius:8px;color:#294c82;font-size:12px;margin-bottom:14px}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}.status.green{background:#e2f6ec;color:#087c49}.status.yellow{background:#fff4ce;color:#946900}.status.red{background:#ffe4e5;color:#b3262e}
+.notice{padding:11px 13px;background:#eef5ff;border:1px solid #d5e5ff;border-radius:8px;color:#294c82;font-size:12px;margin-bottom:14px}
 .reporthead{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}
-@media(max-width:560px){.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.kpi .value{font-size:20px}th,td{padding:8px 6px}}
+.tab{display:none}.tab:target{display:block}body:not(:has(.tab:target)) #dashboard{display:block}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
- <div class="eyebrow">ENGINEERING & FACILITIES MANAGEMENT</div>
- <h1>Best Western Premier Kalam</h1>
- <p>Utility Consumption, Fuel Inventory & Preventive Maintenance Log</p>
-</header>
+<header><div class="eyebrow">ENGINEERING & FACILITIES MANAGEMENT</div><h1>Best Western Premier Kalam</h1><p>Utility Consumption, Fuel Inventory & Preventive Maintenance Log</p></header>
 <div class="wrap">
- <div class="topline">
-  <div><strong>Daily Operations Dashboard</strong><div class="muted small">Enter daily readings and review utility reports.</div></div>
-  <div class="datebox"><label for="entryDate">Report date</label><input id="entryDate" type="date" style="width:auto"></div>
- </div>
- <nav id="nav">
-  <button class="active" data-tab="dashboard">Dashboard</button>
-  <button data-tab="genset">Genset Log</button>
-  <button data-tab="wapda">WAPDA Log</button>
-  <button data-tab="lpg">LPG Log</button>
-  <button data-tab="reports">Daily & Monthly Reports</button>
-  <button data-tab="maintenance">Maintenance</button>
- </nav>
- <section id="dashboard" class="tab">
-  <div class="cards">
-   <div class="kpi"><div class="label">Today's Diesel Consumption</div><div class="value" id="kDiesel">0 L</div><div class="sub">All three gensets</div></div>
-   <div class="kpi"><div class="label">Today's WAPDA Units</div><div class="value" id="kWapda">0 kWh</div><div class="sub">T1 + T2, MF 20</div></div>
-   <div class="kpi"><div class="label">Today's LPG Purchased</div><div class="value" id="kLpg">0 cyl</div><div class="sub">Daily purchase entry</div></div>
-   <div class="kpi"><div class="label">Maintenance Due</div><div class="value" id="kDue">0</div><div class="sub">Gensets at 200 hours</div></div>
-  </div>
-  <div class="panel"><div class="sectiontitle"><h2>Today's Genset Overview</h2><span class="muted small">Daily hours, fuel and maintenance status</span></div><div class="tablewrap"><table id="dashGens"></table></div></div>
-  <div class="grid2">
-   <div class="panel"><h2>WAPDA — Today</h2><div id="dashWapda" class="muted">No reading entered for this date.</div></div>
-   <div class="panel"><h2>LPG — Today</h2><div id="dashLpg" class="muted">No stock entry entered for this date.</div></div>
-  </div>
- </section>
- <section id="genset" class="tab hidden">
-  <div class="notice">Enter meter readings and daily running hours for each genset. Diesel consumption = (Present fuel-meter reading − Previous reading) × that genset's fuel-meter factor.</div>
-  <div class="panel"><h2>Genset Daily Log</h2><div class="muted small">Each genset has its own meter factor and maintenance counter.</div><div id="gensetForms"></div></div>
-  <div class="panel"><h2>Daily Diesel Purchase</h2><div class="formgrid">
-   <div class="field"><label>Diesel Purchased (litres)</label><input id="dieselPurchase" type="number" min="0" step="0.01"></div>
-   <div class="field"><label>Supplier / Invoice / Remarks</label><input id="dieselNote" placeholder="Supplier or invoice"></div>
-  </div><div class="actions"><button onclick="saveDiesel()">Save Diesel Purchase</button></div></div>
- </section>
- <section id="wapda" class="tab hidden">
-  <div class="notice">Daily WAPDA units = (Present reading − Previous reading) × MF 20. Total daily units = T1 units + T2 units.</div>
-  <div class="panel"><h2>WAPDA Daily Meter Log</h2><div class="formgrid" id="wapdaForm"></div><div class="actions"><button onclick="saveWapda()">Save WAPDA Reading</button></div></div>
- </section>
- <section id="lpg" class="tab hidden">
-  <div class="notice">Record the number of cylinders purchased, connected for use, and available in backup stock each day.</div>
-  <div class="panel"><h2>LPG Daily Stock Log</h2><div class="formgrid" id="lpgForm"></div><div class="actions"><button onclick="saveLpg()">Save LPG Entry</button></div></div>
- </section>
- <section id="reports" class="tab hidden">
-  <div class="panel"><div class="reporthead"><div class="field"><label>Report month</label><input type="month" id="reportMonth"></div><button onclick="renderReports()">Generate Monthly Report</button><button class="secondary" onclick="exportCSV()">Export All Data (CSV)</button></div>
-   <h2>Monthly Genset Report</h2><div class="tablewrap"><table id="monthlyGens"></table></div>
-   <h2>Monthly WAPDA Report</h2><div class="tablewrap"><table id="monthlyWapda"></table></div>
-   <h2>Monthly LPG Purchase & Stock Report</h2><div class="tablewrap"><table id="monthlyLpg"></table></div>
-  </div>
-  <div class="panel"><h2>Yesterday vs Today</h2><div class="tablewrap"><table id="compareTable"></table></div></div>
-  <div class="panel"><h2>Daily Records</h2><div class="tablewrap"><table id="dailyRecords"></table></div></div>
- </section>
- <section id="maintenance" class="tab hidden">
-  <div class="notice">Maintenance interval is 200 running hours. Save a maintenance completion date and the genset's current hour-meter reading to reset the counter.</div>
-  <div class="panel"><h2>Preventive Maintenance Status</h2><div id="maintenanceTable" class="tablewrap"></div></div>
-  <div class="panel"><h2>Maintenance Completion</h2><div class="formgrid">
-   <div class="field"><label>Genset</label><select id="maintUnit"><option value="1">Genset 1</option><option value="2">Genset 2</option><option value="3">Genset 3</option></select></div>
-   <div class="field"><label>Maintenance at hour-meter reading</label><input id="maintReading" type="number" min="0" step="0.1"></div>
-   <div class="field"><label>Maintenance date</label><input id="maintDate" type="date"></div>
-   <div class="field"><label>Work performed / remarks</label><input id="maintNote" placeholder="Oil, filters, inspection..."></div>
-  </div><div class="actions"><button onclick="completeMaintenance()">Record Maintenance & Reset Counter</button></div></div>
- </section>
- <footer>Utility Log System • Data is stored in this browser on this device. Export CSV regularly for backup.</footer>
+<div class="topline"><div><strong>Daily Operations Dashboard</strong><div class="muted small">Enter daily readings and review utility reports.</div></div><div class="datebox"><label>Report date</label><input id="entryDate" type="date" style="width:auto"></div></div>
+<nav><a href="#dashboard">Dashboard</a><a href="#genset">Genset Log</a><a href="#wapda">WAPDA Log</a><a href="#lpg">LPG Log</a><a href="#reports">Daily & Monthly Reports</a><a href="#maintenance">Maintenance</a></nav>
+
+<section id="dashboard" class="tab">
+<div class="cards">
+<div class="kpi"><div class="label">Today's Diesel Consumption</div><div class="value" id="kDiesel">0 L</div><div class="sub">All three gensets</div></div>
+<div class="kpi"><div class="label">Today's WAPDA Units</div><div class="value" id="kWapda">0 kWh</div><div class="sub">T1 + T2, MF 20</div></div>
+<div class="kpi"><div class="label">Today's LPG Purchased</div><div class="value" id="kLpg">0 cyl</div><div class="sub">Daily purchase entry</div></div>
+<div class="kpi"><div class="label">Maintenance Due</div><div class="value" id="kDue">0</div><div class="sub">Gensets at 200 hours</div></div>
+</div>
+<div class="panel"><h2>Today's Genset Overview</h2><div class="tablewrap"><table id="dashGens"></table></div></div>
+<div class="grid2"><div class="panel"><h2>WAPDA — Today</h2><div id="dashWapda" class="muted">No reading entered for this date.</div></div><div class="panel"><h2>LPG — Today</h2><div id="dashLpg" class="muted">No stock entry entered for this date.</div></div></div>
+</section>
+
+<section id="genset" class="tab">
+<div class="notice">Diesel = (Present − Previous) × Factor. Box pehle se bane hue hain, data daalo, Save dabao.</div>
+<div class="panel" style="background:#fafcff"><div><h3>Genset 1</h3><span class="status green" id="s1">Normal</span></div>
+<div class="formgrid">
+<div class="field"><label>Previous Fuel Meter (L)</label><input id="g1prev" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Present Fuel Meter (L)</label><input id="g1pres" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Fuel Meter Factor</label><input id="g1factor" type="number" min="0" step="0.01" value="1"></div>
+<div class="field"><label>Diesel Consumption (L)</label><input id="g1cons" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Previous Hour Meter</label><input id="g1hprev" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Present Hour Meter</label><input id="g1hpres" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Daily Running Hours</label><input id="g1hours" type="number" min="0" step="0.1"></div>
+</div><div class="actions"><button onclick="saveGenset(1)">Save Genset 1</button></div></div>
+
+<div class="panel" style="background:#fafcff"><div><h3>Genset 2</h3><span class="status green" id="s2">Normal</span></div>
+<div class="formgrid">
+<div class="field"><label>Previous Fuel Meter (L)</label><input id="g2prev" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Present Fuel Meter (L)</label><input id="g2pres" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Fuel Meter Factor</label><input id="g2factor" type="number" min="0" step="0.01" value="1"></div>
+<div class="field"><label>Diesel Consumption (L)</label><input id="g2cons" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Previous Hour Meter</label><input id="g2hprev" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Present Hour Meter</label><input id="g2hpres" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Daily Running Hours</label><input id="g2hours" type="number" min="0" step="0.1"></div>
+</div><div class="actions"><button onclick="saveGenset(2)">Save Genset 2</button></div></div>
+
+<div class="panel" style="background:#fafcff"><div><h3>Genset 3</h3><span class="status green" id="s3">Normal</span></div>
+<div class="formgrid">
+<div class="field"><label>Previous Fuel Meter (L)</label><input id="g3prev" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Present Fuel Meter (L)</label><input id="g3pres" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Fuel Meter Factor</label><input id="g3factor" type="number" min="0" step="0.01" value="1"></div>
+<div class="field"><label>Diesel Consumption (L)</label><input id="g3cons" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Previous Hour Meter</label><input id="g3hprev" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Present Hour Meter</label><input id="g3hpres" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Daily Running Hours</label><input id="g3hours" type="number" min="0" step="0.1"></div>
+</div><div class="actions"><button onclick="saveGenset(3)">Save Genset 3</button></div></div>
+
+<div class="panel"><h2>Daily Diesel Purchase</h2><div class="formgrid">
+<div class="field"><label>Diesel Purchased (litres)</label><input id="dieselPurchase" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Supplier / Invoice / Remarks</label><input id="dieselNote"></div>
+</div><div class="actions"><button onclick="saveDiesel()">Save Diesel Purchase</button></div></div>
+</section>
+
+<section id="wapda" class="tab">
+<div class="notice">Daily WAPDA units = (Present − Previous) × MF 20. Total = T1 + T2.</div>
+<div class="panel"><h2>WAPDA Daily Meter Log</h2><div class="formgrid">
+<div class="field"><label>T1 Previous</label><input id="t1prev" type="number" min="0" step="0.01"></div>
+<div class="field"><label>T1 Present</label><input id="t1pres" type="number" min="0" step="0.01"></div>
+<div class="field"><label>T1 Difference</label><input id="t1diff" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>T1 Units (MF 20)</label><input id="t1units" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>T2 Previous</label><input id="t2prev" type="number" min="0" step="0.01"></div>
+<div class="field"><label>T2 Present</label><input id="t2pres" type="number" min="0" step="0.01"></div>
+<div class="field"><label>T2 Difference</label><input id="t2diff" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>T2 Units (MF 20)</label><input id="t2units" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Total WAPDA Units (kWh)</label><input id="wtot" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Remarks</label><input id="wremarks"></div>
+</div><div class="actions"><button onclick="saveWapda()">Save WAPDA Reading</button></div></div>
+</section>
+
+<section id="lpg" class="tab">
+<div class="notice">Record cylinders purchased, connected, and backup stock each day.</div>
+<div class="panel"><h2>LPG Daily Stock Log</h2><div class="formgrid">
+<div class="field"><label>LPG Purchased Today</label><input id="lpurchased" type="number" min="0" step="1"></div>
+<div class="field"><label>Connected Cylinders</label><input id="lconnected" type="number" min="0" step="1"></div>
+<div class="field"><label>Backup Cylinders</label><input id="lbackup" type="number" min="0" step="1"></div>
+<div class="field"><label>Total Cylinders</label><input id="ltotal" type="text" readonly style="background:#f1f5f9"></div>
+<div class="field"><label>Remarks / Supplier</label><input id="lremarks"></div>
+</div><div class="actions"><button onclick="saveLpg()">Save LPG Entry</button></div></div>
+</section>
+
+<section id="reports" class="tab">
+<div class="panel"><div class="reporthead"><div class="field"><label>Report month</label><input type="month" id="reportMonth"></div><button onclick="renderReports()">Generate Monthly Report</button><button class="secondary" onclick="exportCSV()">Export All Data (CSV)</button></div>
+<h2>Monthly Genset Report</h2><div class="tablewrap"><table id="monthlyGens"></table></div>
+<h2>Monthly WAPDA Report</h2><div class="tablewrap"><table id="monthlyWapda"></table></div>
+<h2>Monthly LPG Report</h2><div class="tablewrap"><table id="monthlyLpg"></table></div></div>
+<div class="panel"><h2>Yesterday vs Today</h2><div class="tablewrap"><table id="compareTable"></table></div></div>
+<div class="panel"><h2>Daily Records</h2><div class="tablewrap"><table id="dailyRecords"></table></div></div>
+</section>
+
+<section id="maintenance" class="tab">
+<div class="notice">Maintenance interval is 200 running hours.</div>
+<div class="panel"><h2>Preventive Maintenance Status</h2><div id="maintenanceTable" class="tablewrap"></div></div>
+<div class="panel"><h2>Maintenance Completion</h2><div class="formgrid">
+<div class="field"><label>Genset</label><select id="maintUnit"><option value="1">Genset 1</option><option value="2">Genset 2</option><option value="3">Genset 3</option></select></div>
+<div class="field"><label>Maintenance at hour-meter reading</label><input id="maintReading" type="number" min="0" step="0.1"></div>
+<div class="field"><label>Maintenance date</label><input id="maintDate" type="date"></div>
+<div class="field"><label>Work performed / remarks</label><input id="maintNote" placeholder="Oil, filters, inspection..."></div>
+</div><div class="actions"><button onclick="completeMaintenance()">Record Maintenance & Reset Counter</button></div></div>
+</section>
+<footer>Utility Log System • Data is stored in this browser on this device. Export CSV regularly for backup.</footer>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const today=()=> $('entryDate').value;
-const key=(type,date=today())=>type+'_'+date;
-let db=JSON.parse(localStorage.getItem('bwpkUtilityLog')||'{}');
-db.gensets=db.gensets||{1:{factor:1,maintAt:0,maintDate:'',maintNote:''},2:{factor:1,maintAt:0,maintDate:'',maintNote:''},3:{factor:1,maintAt:0,maintDate:'',maintNote:''}};
-db.gens=db.gens||{};db.wapda=db.wapda||{};db.lpg=db.lpg||{};db.diesel=db.diesel||{};
-function persist(){localStorage.setItem('bwpkUtilityLog',JSON.stringify(db));}
-function num(v){return Number(v)||0}
-function fmt(v,d=2){return num(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0})}
-function dateShift(date,days){let x=new Date(date+'T12:00:00');x.setDate(x.getDate()+days);return x.toISOString().slice(0,10)}
-function field(label,id,value='',type='number',step='0.01'){return <div class="field"><label>${label}</label><input id="${id}" type="${type}" ${type==='number'?`min="0" step="${step}":''} value="${value??''}"></div>`}
-function status(hours){let h=num(hours);if(h>=200)return ['red','Maintenance Due'];if(h>=100)return ['yellow','Maintenance Approaching'];return ['green','Normal']}
-function currentHours(unit){let rows=Object.values(db.gens).flatMap(day=>Object.values(day||{})).filter(x=>x&&x.unit==unit).sort((a,b)=>a.date.localeCompare(b.date));return rows.length?num(rows[rows.length-1].hoursPresent):0}
-function maintUsed(unit){return Math.max(0,currentHours(unit)-num(db.gensets[unit].maintAt))}
-function fuelRow(unit,date=today()){return db.gens[key('gens',date)]?.[unit]||null}
-function gensetForm(){
- let html='';
- for(let u=1;u<=3;u++){let r=fuelRow(u),cfg=db.gensets[u];
- html+=`<div class="panel" style="background:#fafcff"><div class="sectiontitle"><h3>Genset ${u}</h3><span class="status ${status(maintUsed(u))[0]}">${status(maintUsed(u))[1]}</span></div>
- <div class="formgrid">
- ${field('Previous Fuel Meter Reading (L)','g'+u+'prev',r?.prev??'')}
- ${field('Present Fuel Meter Reading (L)','g'+u+'pres',r?.pres??'')}
- ${field('Fuel Meter Multiplication Factor','g'+u+'factor',cfg.factor??1)}
- ${field('Diesel Consumption (L)','g'+u+'cons',r?fmt(r.consumption):'','text')}
- ${field('Previous Hour Meter Reading','g'+u+'hprev',r?.hoursPrev??'')}
- ${field('Present Hour Meter Reading','g'+u+'hpres',r?.hoursPresent??'')}
- ${field('Daily Running Hours','g'+u+'hours',r?.hours??'','number','0.1')}
- </div><div class="muted small" style="margin-top:9px">Maintenance usage: ${fmt(maintUsed(u))} / 200 hours</div>
- <div class="progress" style="margin-top:6px"><span style="width:${Math.min(100,maintUsed(u)/2)}%;background:${status(maintUsed(u))[0]==='green'?'#169b62':status(maintUsed(u))[0]==='yellow'?'#e6a700':'#d83b43'}"></span></div>
- <div class="actions"><button onclick="saveGenset(${u})">Save Genset ${u}</button></div></div>`;
- }
- $('gensetForms').innerHTML=html;
+var $=function(id){return document.getElementById(id)};
+function today(){return $('entryDate').value || new Date().toISOString().slice(0,10)}
+function key(t,d){return t+'_'+(d||today())}
+var db={}; try{db=JSON.parse(localStorage.getItem('bwpkUtilityLog')||'{}')||{}}catch(e){db={}}
+if(!db.gensets) db.gensets={1:{factor:1,maintAt:0,maintDate:'',maintNote:''},2:{factor:1,maintAt:0,maintDate:'',maintNote:''},3:{factor:1,maintAt:0,maintDate:'',maintNote:''}};
+if(!db.gens) db.gens={}; if(!db.wapda) db.wapda={}; if(!db.lpg) db.lpg={}; if(!db.diesel) db.diesel={};
+function persist(){try{localStorage.setItem('bwpkUtilityLog',JSON.stringify(db))}catch(e){}}
+function num(v){var n=Number(v); return isNaN(n)?0:n}
+function fmt(v){return num(v).toLocaleString('en-US',{maximumFractionDigits:2})}
+function dateShift(date,days){var x=new Date(date+'T12:00:00');x.setDate(x.getDate()+days);return x.toISOString().slice(0,10)}
+function statusOf(h){if(num(h)>=200) return ['red','Maintenance Due']; if(num(h)>=100) return ['yellow','Maintenance Approaching']; return ['green','Normal']}
+function currentHours(u){var rows=[]; for(var k in db.gens){var day=db.gens[k]; for(var j in day){if(day[j] && day[j].unit==u) rows.push(day[j])}} rows.sort(function(a,b){return a.date<b.date?-1:1}); return rows.length?num(rows[rows.length-1].hoursPresent):0}
+function maintUsed(u){return Math.max(0,currentHours(u)-num(db.gensets[u].maintAt))}
+function liveCalc(){
+  for(var u=1;u<=3;u++){var p=$('g'+u+'prev'),pr=$('g'+u+'pres'),f=$('g'+u+'factor'),c=$('g'+u+'cons'); if(p&&pr&&f&&c) c.value=fmt(Math.max(0,(num(pr.value)-num(p.value))*num(f.value)));}
+  var a=num($('t1prev').value),b=num($('t1pres').value),c2=num($('t2prev').value),d=num($('t2pres').value);
+  if($('t1diff'))$('t1diff').value=fmt(Math.max(0,b-a)); if($('t1units'))$('t1units').value=fmt(Math.max(0,b-a)*20);
+  if($('t2diff'))$('t2diff').value=fmt(Math.max(0,d-c2)); if($('t2units'))$('t2units').value=fmt(Math.max(0,d-c2)*20);
+  if($('wtot'))$('wtot').value=fmt((Math.max(0,b-a)+Math.max(0,d-c2))*20);
+  if($('ltotal'))$('ltotal').value=fmt(num($('lconnected').value)+num($('lbackup').value));
+}
+document.addEventListener('input',liveCalc);
+function fillForms(){
+  var d=today(); var g=db.gens['gens_'+d]||{}; var w=db.wapda['wapda_'+d]||{}; var l=db.lpg['lpg_'+d]||{}; var p=db.diesel['diesel_'+d]||{};
+  for(var u=1;u<=3;u++){var r=g[u]||{}; if($('g'+u+'prev'))$('g'+u+'prev').value=(r.prev==null?'':r.prev); if($('g'+u+'pres'))$('g'+u+'pres').value=(r.pres==null?'':r.pres); if($('g'+u+'factor'))$('g'+u+'factor').value=(r.factor==null?db.gensets[u].factor:r.factor); if($('g'+u+'hprev'))$('g'+u+'hprev').value=(r.hoursPrev==null?'':r.hoursPrev); if($('g'+u+'hpres'))$('g'+u+'hpres').value=(r.hoursPresent==null?'':r.hoursPresent); if($('g'+u+'hours'))$('g'+u+'hours').value=(r.hours==null?'':r.hours);}
+  if($('t1prev'))$('t1prev').value=(w.t1prev==null?'':w.t1prev); if($('t1pres'))$('t1pres').value=(w.t1pres==null?'':w.t1pres);
+  if($('t2prev'))$('t2prev').value=(w.t2prev==null?'':w.t2prev); if($('t2pres'))$('t2pres').value=(w.t2pres==null?'':w.t2pres);
+  if($('wremarks'))$('wremarks').value=w.remarks||'';
+  if($('lpurchased'))$('lpurchased').value=(l.purchased==null?'':l.purchased); if($('lconnected'))$('lconnected').value=(l.connected==null?'':l.connected); if($('lbackup'))$('lbackup').value=(l.backup==null?'':l.backup);
+  if($('lremarks'))$('lremarks').value=l.remarks||'';
+  if($('dieselPurchase'))$('dieselPurchase').value=(p.purchased==null?'':p.purchased); if($('dieselNote'))$('dieselNote').value=p.note||'';
+  liveCalc();
 }
 function saveGenset(u){
- let prev=num($('g'+u+'prev').value),pres=num($('g'+u+'pres').value),factor=num($('g'+u+'factor').value);
- let hp=num($('g'+u+'hprev').value),hpr=num($('g'+u+'hpres').value),hours=num($('g'+u+'hours').value);
- if(pres<prev){alert('Present fuel meter reading cannot be less than previous reading.');return}
- if(hpr<hp){alert('Present hour-meter reading cannot be less than previous reading.');return}
- if(factor<=0){alert('Please enter a valid multiplication factor.');return}
- let record={date:today(),unit:u,prev,pres,factor,consumption:(pres-prev)*factor,hoursPrev:hp,hoursPresent:hpr,hours};
- db.gens[key('gens')]=db.gens[key('gens')]||{};db.gens[key('gens')][u]=record;
- db.gensets[u].factor=factor;persist();refresh();
+  var prev=num($('g'+u+'prev').value),pres=num($('g'+u+'pres').value),factor=num($('g'+u+'factor').value)||1;
+  var hp=num($('g'+u+'hprev').value),hpr=num($('g'+u+'hpres').value),hours=num($('g'+u+'hours').value);
+  if(!hours && hpr>hp) hours=hpr-hp;
+  if(pres<prev){alert('Present fuel cannot be less than previous.');return}
+  if(hpr<hp){alert('Present hour cannot be less than previous.');return}
+  if(!db.gens[key('gens')]) db.gens[key('gens')]={};
+  db.gens[key('gens')][u]={date:today(),unit:u,prev:prev,pres:pres,factor:factor,consumption:(pres-prev)*factor,hoursPrev:hp,hoursPresent:hpr,hours:hours};
+  db.gensets[u].factor=factor; persist(); refresh(); alert('Genset '+u+' Saved! Ab Dashboard me nazar aayega.');
 }
-function saveDiesel(){db.diesel[key('diesel')]={date:today(),purchased:num($('dieselPurchase').value),note:$('dieselNote').value};persist();refresh()}
-function wapdaForm(){
- let r=db.wapda[key('wapda')]||{};
- $('wapdaForm').innerHTML=
- field('T1 Previous Reading','t1prev',r.t1prev??'')+field('T1 Present Reading','t1pres',r.t1pres??'')+
- field('T1 Difference','t1diff',r.t1diff??'','text')+field('T1 Units (MF 20)','t1units',r.t1units??'','text')+
- field('T2 Previous Reading','t2prev',r.t2prev??'')+field('T2 Present Reading','t2pres',r.t2pres??'')+
- field('T2 Difference','t2diff',r.t2diff??'','text')+field('T2 Units (MF 20)','t2units',r.t2units??'','text')+
- field('Total WAPDA Units (kWh)','wtot',r.total??'','text')+field('Remarks','wremarks',r.remarks??'','text');
-}
+function saveDiesel(){db.diesel[key('diesel')]={date:today(),purchased:num($('dieselPurchase').value),note:$('dieselNote').value};persist();refresh();alert('Diesel Saved!')}
 function saveWapda(){
- let a=num($('t1prev').value),b=num($('t1pres').value),c=num($('t2prev').value),d=num($('t2pres').value);
- if(b<a||d<c){alert('Present meter readings cannot be lower than previous readings.');return}
- let r={date:today(),t1prev:a,t1pres:b,t1diff:b-a,t1units:(b-a)*20,t2prev:c,t2pres:d,t2diff:d-c,t2units:(d-c)*20,total:((b-a)+(d-c))*20,remarks:$('wremarks').value};
- db.wapda[key('wapda')]=r;persist();refresh();
-}
-function lpgForm(){let r=db.lpg[key('lpg')]||{};$('lpgForm').innerHTML=
- field('LPG Cylinders Purchased Today','lpurchased',r.purchased??'')+
- field('Connected Cylinders','lconnected',r.connected??'')+
- field('Backup Cylinders','lbackup',r.backup??'')+
- field('Total Cylinders Available','ltotal',r.total??'','text')+
- field('Remarks / Supplier','lremarks',r.remarks??'','text');}
-function saveLpg(){let p=num($('lpurchased').value),c=num($('lconnected').value),b=num($('lbackup').value);db.lpg[key('lpg')]={date:today(),purchased:p,connected:c,backup:b,total:c+b,remarks:$('lremarks').value};persist();refresh()}
-function totalDiesel(date){let g=db.gens['gens_'+date]||{};return Object.values(g).reduce((s,r)=>s+num(r.consumption),0)}
-function totalHours(date){let g=db.gens['gens_'+date]||{};return Object.values(g).reduce((s,r)=>s+num(r.hours),0)}
+  var a=num($('t1prev').value),b=num($('t1pres').value),c=num($('t2prev').value),d=num($('t2pres').value);
+  if(b<a||d<c){alert('Present cannot be lower than previous.');return}
+  db.wapda[key('wapda')]={date:today(),t1prev:a,t1pres:b,t1diff:b-a,t1units:(b-a)*20,t2prev:c,t2pres:d,t2diff:d-c,t2units:(d-c)*20,total:((b-a)+(d-c))*20,remarks:$('wremarks').value};
+  persist();refresh();alert('WAPDA Saved!')}
+function saveLpg(){var p=num($('lpurchased').value),c=num($('lconnected').value),b=num($('lbackup').value);db.lpg[key('lpg')]={date:today(),purchased:p,connected:c,backup:b,total:c+b,remarks:$('lremarks').value};persist();refresh();alert('LPG Saved!')}
+function totalDiesel(date){var g=db.gens['gens_'+date]||{}; var s=0; for(var k in g) s+=num(g[k].consumption); return s}
+function totalHours(date){var g=db.gens['gens_'+date]||{}; var s=0; for(var k in g) s+=num(g[k].hours); return s}
 function refresh(){
- let d=today(),y=dateShift(d,-1),g=db.gens['gens_'+d]||{},w=db.wapda['wapda_'+d],l=db.lpg['lpg_'+d];
- $('kDiesel').textContent=fmt(totalDiesel(d))+' L';$('kWapda').textContent=fmt(w?.total)+' kWh';$('kLpg').textContent=fmt(l?.purchased)+' cyl';
- let due=[1,2,3].filter(u=>maintUsed(u)>=200).length;$('kDue').textContent=due;
- $('dashGens').innerHTML='<tr><th>Genset</th><th>Daily Diesel (L)</th><th>Running Hours</th><th>Maintenance</th></tr>'+[1,2,3].map(u=>{let r=g[u],s=status(maintUsed(u));return <tr><td>Genset ${u}</td><td class="num">${fmt(r?.consumption)}</td><td class="num">${fmt(r?.hours,1)}</td><td><span class="status ${s[0]}">${s[1]} (${fmt(maintUsed(u))}h)</span></td></tr>}).join('');
- $('dashWapda').innerHTML=w?T1: ${fmt(w.t1units)} kWh<br>T2: ${fmt(w.t2units)} kWh<br><strong>Total: ${fmt(w.total)} kWh</strong>:'No reading entered for this date.';
- $('dashLpg').innerHTML=l?Purchased: ${fmt(l.purchased)} cylinders<br>Connected: ${fmt(l.connected)}<br>Backup: ${fmt(l.backup)}<br><strong>Total stock: ${fmt(l.total)}</strong>:'No stock entry entered for this date.';
- gensetForm();wapdaForm();lpgForm();renderReports();
+  var d=today(),g=db.gens['gens_'+d]||{},w=db.wapda['wapda_'+d],l=db.lpg['lpg_'+d];
+  $('kDiesel').textContent=fmt(totalDiesel(d))+' L'; $('kWapda').textContent=fmt(w?w.total:0)+' kWh'; $('kLpg').textContent=fmt(l?l.purchased:0)+' cyl';
+  var due=0; for(var u=1;u<=3;u++){if(maintUsed(u)>=200) due++} $('kDue').textContent=due;
+  var html='<tr><th>Genset</th><th>Daily Diesel (L)</th><th>Running Hours</th><th>Maintenance</th></tr>';
+  for(var u=1;u<=3;u++){var r=g[u]; var s=statusOf(maintUsed(u)); html+='<tr><td>Genset '+u+'</td><td class="num">'+fmt(r?r.consumption:0)+'</td><td class="num">'+fmt(r?r.hours:0)+'</td><td><span class="status '+s[0]+'">'+s[1]+' ('+fmt(maintUsed(u))+'h)</span></td></tr>'; if($('s'+u)){$('s'+u).className='status '+s[0]; $('s'+u).textContent=s[1];}}
+  $('dashGens').innerHTML=html;
+  $('dashWapda').innerHTML=w?('T1: '+fmt(w.t1units)+' kWh<br>T2: '+fmt(w.t2units)+' kWh<br><strong>Total: '+fmt(w.total)+' kWh</strong>'):'No reading entered for this date.';
+  $('dashLpg').innerHTML=l?('Purchased: '+fmt(l.purchased)+'<br>Connected: '+fmt(l.connected)+'<br>Backup: '+fmt(l.backup)+'<br><strong>Total: '+fmt(l.total)+'</strong>'):'No stock entry entered for this date.';
+  renderReports();
 }
-function completeMaintenance(){let u=$('maintUnit').value,reading=num($('maintReading').value),dt=$('maintDate').value||today();if(!reading){alert('Enter the hour-meter reading at maintenance.');return}db.gensets[u].maintAt=reading;db.gensets[u].maintDate=dt;db.gensets[u].maintNote=$('maintNote').value;persist();refresh();alert('Maintenance record saved. Counter reset from the entered hour-meter reading.')}
-function renderMaintenance(){let rows=[1,2,3].map(u=>{let used=maintUsed(u),s=status(used),remaining=Math.max(0,200-used);return <tr><td>Genset ${u}</td><td>${fmt(currentHours(u))}</td><td>${fmt(db.gensets[u].maintAt)}</td><td>${fmt(used)}</td><td>${fmt(remaining)}</td><td><div class="progress"><span style="width:${Math.min(100,used/2)}%;background:${s[0]==='green'?'#169b62':s[0]==='yellow'?'#e6a700':'#d83b43'}"></span></div></td><td><span class="status ${s[0]}">${s[1]}</span></td><td>${db.gensets[u].maintDate||'—'}<br><span class="muted">${db.gensets[u].maintNote||''}</span></td></tr>}).join('');
- $('maintenanceTable').innerHTML='<table><tr><th>Genset</th><th>Current Hour Meter</th><th>Last Maintenance At</th><th>Hours Used</th><th>Hours Remaining</th><th>Progress</th><th>Status</th><th>Last Maintenance</th></tr>'+rows+'</table>'}
+function completeMaintenance(){var u=$('maintUnit').value,reading=num($('maintReading').value),dt=$('maintDate').value||today(); if(!reading){alert('Enter hour-meter reading.');return} db.gensets[u].maintAt=reading; db.gensets[u].maintDate=dt; db.gensets[u].maintNote=$('maintNote').value; persist(); refresh(); alert('Maintenance Saved!')}
 function renderReports(){
- let month=$('reportMonth').value||today().slice(0,7),dates=Object.keys(db.gens).map(k=>k.slice(5)).filter(d=>d.startsWith(month)).sort();
- let units=[1,2,3].map(u=>{let rs=dates.map(d=>db.gens['gens_'+d]?.[u]).filter(Boolean);return <tr><td>Genset ${u}</td><td class="num">${fmt(rs.reduce((s,r)=>s+r.consumption,0))}</td><td class="num">${fmt(rs.reduce((s,r)=>s+r.hours,0),1)}</td><td class="num">${rs.length}</td></tr>}).join('');
- $('monthlyGens').innerHTML='<tr><th>Genset</th><th>Total Diesel Consumption (L)</th><th>Total Running Hours</th><th>Recorded Days</th></tr>'+units+<tr><th>All Gensets</th><th class="num">${fmt([1,2,3].reduce((s,u)=>s+dates.reduce((a,d)=>a+num(db.gens['gens_'+d]?.[u]?.consumption),0),0))}</th><th class="num">${fmt(dates.reduce((s,d)=>s+totalHours(d),0),1)}</th><th>${dates.length}</th></tr>;
- let wdates=Object.keys(db.wapda).map(k=>k.slice(6)).filter(d=>d.startsWith(month)),t1=wdates.reduce((s,d)=>s+num(db.wapda['wapda_'+d]?.t1units),0),t2=wdates.reduce((s,d)=>s+num(db.wapda['wapda_'+d]?.t2units),0);
- $('monthlyWapda').innerHTML=<tr><th>Meter</th><th>Total Monthly Units (kWh)</th></tr><tr><td>T1</td><td class="num">${fmt(t1)}</td></tr><tr><td>T2</td><td class="num">${fmt(t2)}</td></tr><tr><th>Total</th><th class="num">${fmt(t1+t2)}</th></tr>;
- let ldates=Object.keys(db.lpg).map(k=>k.slice(4)).filter(d=>d.startsWith(month)),lp=ldates.reduce((s,d)=>s+num(db.lpg['lpg_'+d]?.purchased),0);
- $('monthlyLpg').innerHTML=<tr><th>Metric</th><th>Monthly Total</th></tr><tr><td>LPG Cylinders Purchased</td><td class="num">${fmt(lp)}</td></tr><tr><td>Recorded Days</td><td class="num">${ldates.length}</td></tr>;
- let y=dateShift(today(),-1),tg=db.gens['gens_'+today()]||{},yg=db.gens['gens_'+y]||{},tw=db.wapda['wapda_'+today()],yw=db.wapda['wapda_'+y],tl=db.lpg['lpg_'+today()],yl=db.lpg['lpg_'+y];
- $('compareTable').innerHTML=`<tr><th>Utility</th><th>Yesterday (${y})</th><th>Today (${today()})</th></tr>
- <tr><td>Genset diesel</td><td>${fmt(totalDiesel(y))} L</td><td>${fmt(totalDiesel(today()))} L</td></tr>
- <tr><td>Genset running hours (combined)</td><td>${fmt(totalHours(y),1)} h</td><td>${fmt(totalHours(today()),1)} h</td></tr>
- <tr><td>Genset 1 / 2 / 3 diesel</td><td>${[1,2,3].map(u=>fmt(yg[u]?.consumption)).join(' / ')} L</td><td>${[1,2,3].map(u=>fmt(tg[u]?.consumption)).join(' / ')} L</td></tr>
- <tr><td>WAPDA T1 / T2 / Total</td><td>${yw?${fmt(yw.t1units)} / ${fmt(yw.t2units)} / ${fmt(yw.total)} kWh:'No entry'}</td><td>${tw?${fmt(tw.t1units)} / ${fmt(tw.t2units)} / ${fmt(tw.total)} kWh:'No entry'}</td></tr>
- <tr><td>LPG purchased / connected / backup</td><td>${yl?${fmt(yl.purchased)} / ${fmt(yl.connected)} / ${fmt(yl.backup)}:'No entry'}</td><td>${tl?${fmt(tl.purchased)} / ${fmt(tl.connected)} / ${fmt(tl.backup)}:'No entry'}</td></tr>
- <tr><td>Diesel purchase</td><td>${fmt(db.diesel['diesel_'+y]?.purchased)} L</td><td>${fmt(db.diesel['diesel_'+today()]?.purchased)} L</td></tr>`;
- let allDates=[...new Set([...Object.keys(db.gens).map(k=>k.slice(5)),...Object.keys(db.wapda).map(k=>k.slice(6)),...Object.keys(db.lpg).map(k=>k.slice(4)),...Object.keys(db.diesel).map(k=>k.slice(7))])].sort().reverse();
- $('dailyRecords').innerHTML='<tr><th>Date</th><th>Diesel Consumption</th><th>Diesel Purchased</th><th>WAPDA Units</th><th>LPG Purchased</th><th>Connected</th><th>Backup</th></tr>'+allDates.map(d=><tr><td>${d}</td><td class="num">${fmt(totalDiesel(d))} L</td><td class="num">${fmt(db.diesel['diesel_'+d]?.purchased)} L</td><td class="num">${fmt(db.wapda['wapda_'+d]?.total)} kWh</td><td class="num">${fmt(db.lpg['lpg_'+d]?.purchased)}</td><td class="num">${fmt(db.lpg['lpg_'+d]?.connected)}</td><td class="num">${fmt(db.lpg['lpg_'+d]?.backup)}</td></tr>).join('');
- renderMaintenance();
+  if(!$('reportMonth')) return;
+  var month=$('reportMonth').value||today().slice(0,7);
+  var dates=[]; for(var k in db.gens){var dd=k.slice(5); if(dd.indexOf(month)===0) dates.push(dd)} dates.sort();
+  var gh='<tr><th>Genset</th><th>Total Diesel (L)</th><th>Total Hours</th><th>Days</th></tr>';
+  for(var u=1;u<=3;u++){var tot=0,hr=0,cnt=0; for(var i=0;i<dates.length;i++){var r=db.gens['gens_'+dates[i]]; if(r&&r[u]){tot+=num(r[u].consumption); hr+=num(r[u].hours); cnt++}} gh+='<tr><td>Genset '+u+'</td><td class="num">'+fmt(tot)+'</td><td class="num">'+fmt(hr)+'</td><td class="num">'+cnt+'</td></tr>'}
+  $('monthlyGens').innerHTML=gh;
+  var t1=0,t2=0; for(var k in db.wapda){if(k.slice(6).indexOf(month)===0){t1+=num(db.wapda[k].t1units); t2+=num(db.wapda[k].t2units)}}
+  $('monthlyWapda').innerHTML='<tr><th>Meter</th><th>Total Units (kWh)</th></tr><tr><td>T1</td><td class="num">'+fmt(t1)+'</td></tr><tr><td>T2</td><td class="num">'+fmt(t2)+'</td></tr><tr><th>Total</th><th class="num">'+fmt(t1+t2)+'</th></tr>';
+  var lp=0,lc=0; for(var k in db.lpg){if(k.slice(4).indexOf(month)===0){lp+=num(db.lpg[k].purchased); lc++}}
+  $('monthlyLpg').innerHTML='<tr><th>Metric</th><th>Total</th></tr><tr><td>LPG Purchased</td><td class="num">'+fmt(lp)+'</td></tr><tr><td>Recorded Days</td><td class="num">'+lc+'</td></tr>';
+  var y=dateShift(today(),-1),tg=db.gens['gens_'+today()]||{},yg=db.gens['gens_'+y]||{},tw=db.wapda['wapda_'+today()],yw=db.wapda['wapda_'+y],tl=db.lpg['lpg_'+today()],yl=db.lpg['lpg_'+y];
+  $('compareTable').innerHTML='<tr><th>Utility</th><th>Yesterday ('+y+')</th><th>Today ('+today()+')</th></tr><tr><td>Diesel</td><td>'+fmt(totalDiesel(y))+' L</td><td>'+fmt(totalDiesel(today()))+' L</td></tr><tr><td>Hours</td><td>'+fmt(totalHours(y))+' h</td><td>'+fmt(totalHours(today()))+' h</td></tr><tr><td>WAPDA</td><td>'+(yw?fmt(yw.total)+' kWh':'No entry')+'</td><td>'+(tw?fmt(tw.total)+' kWh':'No entry')+'</td></tr><tr><td>LPG</td><td>'+(yl?fmt(yl.purchased)+' / '+fmt(yl.connected)+' / '+fmt(yl.backup):'No entry')+'</td><td>'+(tl?fmt(tl.purchased)+' / '+fmt(tl.connected)+' / '+fmt(tl.backup):'No entry')+'</td></tr>';
+  var all={}; for(var k in db.gens) all[k.slice(5)]=1; for(var k in db.wapda) all[k.slice(6)]=1; for(var k in db.lpg) all[k.slice(4)]=1; for(var k in db.diesel) all[k.slice(7)]=1;
+  var allDates=Object.keys(all).sort().reverse();
+  var dr='<tr><th>Date</th><th>Diesel</th><th>Diesel Purchased</th><th>WAPDA</th><th>LPG Purchased</th><th>Connected</th><th>Backup</th></tr>';
+  for(var i=0;i<allDates.length;i++){var d=allDates[i]; dr+='<tr><td>'+d+'</td><td class="num">'+fmt(totalDiesel(d))+' L</td><td class="num">'+fmt(db.diesel['diesel_'+d]?db.diesel['diesel_'+d].purchased:0)+' L</td><td class="num">'+fmt(db.wapda['wapda_'+d]?db.wapda['wapda_'+d].total:0)+' kWh</td><td class="num">'+fmt(db.lpg['lpg_'+d]?db.lpg['lpg_'+d].purchased:0)+'</td><td class="num">'+fmt(db.lpg['lpg_'+d]?db.lpg['lpg_'+d].connected:0)+'</td><td class="num">'+fmt(db.lpg['lpg_'+d]?db.lpg['lpg_'+d].backup:0)+'</td></tr>'}
+  $('dailyRecords').innerHTML=dr;
+  var mr='<table><tr><th>Genset</th><th>Current Hour Meter</th><th>Last Maintenance At</th><th>Hours Used</th><th>Hours Remaining</th><th>Status</th><th>Last Maintenance</th></tr>';
+  for(var u=1;u<=3;u++){var used=maintUsed(u),s=statusOf(used); mr+='<tr><td>Genset '+u+'</td><td>'+fmt(currentHours(u))+'</td><td>'+fmt(db.gensets[u].maintAt)+'</td><td>'+fmt(used)+'</td><td>'+fmt(Math.max(0,200-used))+'</td><td><span class="status '+s[0]+'">'+s[1]+'</span></td><td>'+(db.gensets[u].maintDate||'—')+'</td></tr>'}
+  $('maintenanceTable').innerHTML=mr+'</table>';
 }
 function exportCSV(){
- let rows=[['Date','Genset','Fuel Previous','Fuel Present','Fuel Factor','Diesel Consumption L','Hour Previous','Hour Present','Daily Running Hours','Diesel Purchased L','WAPDA T1 Units','WAPDA T2 Units','WAPDA Total kWh','LPG Purchased','LPG Connected','LPG Backup']];
- let dates=[...new Set([...Object.keys(db.gens).map(k=>k.slice(5)),...Object.keys(db.wapda).map(k=>k.slice(6)),...Object.keys(db.lpg).map(k=>k.slice(4)),...Object.keys(db.diesel).map(k=>k.slice(7))])].sort();
- dates.forEach(d=>{let g=db.gens['gens_'+d]||{},w=db.wapda['wapda_'+d]||{},l=db.lpg['lpg_'+d]||{},p=db.diesel['diesel_'+d]||{};for(let u=1;u<=3;u++){let r=g[u]||{};rows.push([d,'Genset '+u,r.prev??'',r.pres??'',r.factor??'',r.consumption??'',r.hoursPrev??'',r.hoursPresent??'',r.hours??'',p.purchased??'',w.t1units??'',w.t2units??'',w.total??'',l.purchased??'',l.connected??'',l.backup??''])}});
- let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BWP_Kalam_Utility_Log.csv';a.click();URL.revokeObjectURL(url);
+  var rows=[['Date','Genset','Fuel Prev','Fuel Pres','Factor','Diesel L','Hour Prev','Hour Pres','Hours','Diesel Purchased','WAPDA T1','WAPDA T2','WAPDA Total','LPG Purchased','LPG Connected','LPG Backup']];
+  var all={}; for(var k in db.gens) all[k.slice(5)]=1; for(var k in db.wapda) all[k.slice(6)]=1; for(var k in db.lpg) all[k.slice(4)]=1; for(var k in db.diesel) all[k.slice(7)]=1;
+  var dates=Object.keys(all).sort();
+  for(var i=0;i<dates.length;i++){var d=dates[i]; var g=db.gens['gens_'+d]||{},w=db.wapda['wapda_'+d]||{},l=db.lpg['lpg_'+d]||{},p=db.diesel['diesel_'+d]||{}; for(var u=1;u<=3;u++){var r=g[u]||{}; rows.push([d,'Genset '+u,r.prev||'',r.pres||'',r.factor||'',r.consumption||'',r.hoursPrev||'',r.hoursPresent||'',r.hours||'',p.purchased||'',w.t1units||'',w.t2units||'',w.total||'',l.purchased||'',l.connected||'',l.backup||''])}}
+  var csv=''; for(var i=0;i<rows.length;i++){csv+=rows[i].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')+'\r\n'}
+  var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='BWP_Kalam_Utility_Log.csv'; a.click(); URL.revokeObjectURL(url);
 }
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='maintenance')renderMaintenance()});
-$('entryDate').value=new Date().toISOString().slice(0,10);$('reportMonth').value=today().slice(0,7);$('maintDate').value=today();
-$('entryDate').addEventListener('change',refresh);$('reportMonth').addEventListener('change',renderReports);
-function loadDailyInputs(){let p=db.diesel[key('diesel')];$('dieselPurchase').value=p?.purchased??'';$('dieselNote').value=p?.note??''}
-const oldRefresh=refresh;
-refresh=function(){oldRefresh();loadDailyInputs()};
-refresh();
+var _d=new Date(); var _iso=_d.getFullYear()+'-'+('0'+(_d.getMonth()+1)).slice(-2)+'-'+('0'+_d.getDate()).slice(-2);
+if(!$('entryDate').value) $('entryDate').value=_iso;
+if(!$('reportMonth').value) $('reportMonth').value=_iso.slice(0,7);
+if(!$('maintDate').value) $('maintDate').value=_iso;
+$('entryDate').addEventListener('change',function(){fillForms(); refresh();});
+fillForms(); refresh();
 </script>
 </body>
 </html>
